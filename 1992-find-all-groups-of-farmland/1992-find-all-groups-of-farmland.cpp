@@ -3,15 +3,6 @@ class Solution {
     int dc[4]={1,-1,0,0};
     int maxrow,maxcol;
     vector<vector<int>>res;
-    unordered_map<int,pair<int,int>>start;
-    unordered_map<int,pair<int,int>>end;
-    // used to populate the collected val
-    void cluster(int grp){
-       for(int in=1;in<grp;in++){
-        res.push_back({start[in].first,start[in].second,end[in].first,end[in].second});
-       }
-    }
-    // dfs function to find the groups and to find the elements of the bottom row and the column
     void dfs(vector<vector<int>>& land,vector<vector<int>>& visited,vector<vector<int>>& group,int r,int c){
         int R=land.size();
         int C=land[0].size();
@@ -26,7 +17,6 @@ class Solution {
         {
             continue;
         }
-        group[nr][nc]=group[r][c];
         if(maxrow==nr){
             maxcol=max(maxcol,nc);
         }
@@ -47,19 +37,13 @@ public:
         for(int r=0;r<R;r++){
             for(int c=0;c<C;c++){
                 if(land[r][c]==1 && visited[r][c]!=1){
-                    if(group[r][c]==0){
-                        start[grp]={r,c};
-                        group[r][c]=grp;
-                    }
                     maxrow=r;
                     maxcol=c;
                     dfs(land,visited,group,r,c);
-                    end[grp]={maxrow,maxcol};
-                    grp++;
+                    res.push_back({r,c,maxrow,maxcol});
                 }
             }
         }
-        cluster(grp);
         return res;
     }
 };
