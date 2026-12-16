@@ -4,14 +4,14 @@ public:
        int N=nums.size();
        if(N==1) return 1;
        int res=0;
-       vector<int>left(nums.size());
-       vector<int>right(nums.size());
+       vector<int>left(nums.size());                        
+       vector<int>right(nums.size());       
        // for every element we will be size of the non decreasing subarray this is for the right side of an element
-       for(int in=N-1;in>=0;in--){
+       for(int in=N-1;in>=0;in--){  
          if(in==N-1){
-            right[in]=1;
-            continue;
-         }
+            right[in]=1;    
+            continue;       
+         }          
          if(nums[in]<=nums[in+1]){
            right[in]=right[in+1]+1;
          }
@@ -45,6 +45,8 @@ public:
             count=1;
         }
     }
+    // at every pos we need to check what do we get after the replacement why because consider:
+    // nums = [1, 2, 5, 3, 4, 6, 7] here the condition of the nums[in-1]>nums[in] then the first three acts as seperate and the next acts as seperate but we want all as one so we make 5 to change and work to that if we change the 5 to 3 then whole array is a increasing subarray
      for(int in=0;in<N;in++){
            if(in==0){
             res=max(res,1+right[in+1]);
