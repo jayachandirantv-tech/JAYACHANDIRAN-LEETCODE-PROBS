@@ -32,7 +32,6 @@ public:
         int R=land.size();
         int C=land[0].size();
         vector<vector<int>>visited(R,vector<int>(C,0));
-        int grp=1;
         for(int r=0;r<R;r++){
             for(int c=0;c<C;c++){
                 if(land[r][c]==1 && visited[r][c]!=1){
