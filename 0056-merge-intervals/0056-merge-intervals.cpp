@@ -21,8 +21,8 @@ public:
             start=min(last[0],start);
             end=max(last[1],end);
             res.pop_back();
+            res.push_back({start,end});
             q.pop();
-            q.push({start,end});
             continue;
         }
         res.push_back({start,end});
