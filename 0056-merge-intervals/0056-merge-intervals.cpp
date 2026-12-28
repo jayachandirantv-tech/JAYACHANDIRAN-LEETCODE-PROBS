@@ -14,10 +14,8 @@ public:
         }
         auto last=res.back();
         if(start<=last[1]){
-            start=min(start,last[0]);
-            end=max(end,last[1]);
-            res.pop_back();
-            res.push_back({start,end});
+            res.back()[0]=min(res.back()[0],start);
+            res.back()[1]=max(res.back()[1],end);
             continue;
         }
         res.push_back({start,end});
