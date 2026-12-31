@@ -567,6 +567,7 @@ The repository for the Leetcode Problems
 |  |
 | ------- |
 | [0547-number-of-provinces](https://github.com/jayachandirantv-tech/JAYACHANDIRAN-LEETCODE-PROBS/tree/master/0547-number-of-provinces) |
+| [1791-find-center-of-star-graph](https://github.com/jayachandirantv-tech/JAYACHANDIRAN-LEETCODE-PROBS/tree/master/1791-find-center-of-star-graph) |
 ## Counting Sort
 |  |
 | ------- |
